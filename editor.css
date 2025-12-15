@@ -1,0 +1,408 @@
+/* Стили для редактора кода и подсветки синтаксиса RuPL */
+
+#code-editor {
+    position: relative;
+    z-index: 1;
+}
+
+#line-numbers {
+    position: relative;
+    z-index: 0;
+}
+
+/* Подсветка синтаксиса для языка RuPL */
+.syntax-highlight {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+.syntax-highlight .keyword {
+    color: var(--code-keyword);
+    font-weight: 600;
+}
+
+.syntax-highlight .string {
+    color: var(--code-string);
+}
+
+.syntax-highlight .number {
+    color: var(--code-number);
+}
+
+.syntax-highlight .comment {
+    color: var(--code-comment);
+    font-style: italic;
+}
+
+.syntax-highlight .function {
+    color: var(--code-function);
+}
+
+.syntax-highlight .variable {
+    color: var(--code-variable);
+}
+
+.syntax-highlight .operator {
+    color: var(--code-operator);
+}
+
+.syntax-highlight .attribute {
+    color: var(--code-attribute);
+}
+
+/* Ключевые слова RuPL на русском языке */
+.rupl-keywords {
+    color: var(--code-keyword);
+    font-weight: 600;
+}
+
+.rupl-keywords.words {
+    color: var(--code-keyword);
+}
+
+/* Специальные токены RuPL */
+.rupl-token {
+    color: var(--code-keyword);
+    font-weight: 600;
+}
+
+.rupl-data-type {
+    color: var(--code-attribute);
+    font-weight: 500;
+}
+
+.rupl-builtin-function {
+    color: var(--code-function);
+}
+
+/* Номера строк */
+.line-number {
+    display: block;
+    width: 100%;
+    text-align: right;
+    padding-right: 8px;
+    color: var(--text-muted);
+    user-select: none;
+}
+
+.line-number.current {
+    color: var(--accent-color);
+    font-weight: 600;
+}
+
+/* Подсветка текущей строки */
+.editor-line-highlight {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1.6em;
+    background: var(--line-highlight);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Область выбора */
+.editor-selection {
+    background: var(--selection-bg);
+    color: var(--selection-text);
+}
+
+/* Курсор */
+.editor-cursor {
+    background: var(--cursor-color);
+    width: 2px;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+/* Автодополнение */
+.autocomplete-dropdown {
+    position: absolute;
+    background: var(--dropdown-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 1000;
+    min-width: 200px;
+}
+
+.autocomplete-item {
+    padding: 8px 12px;
+    cursor: pointer;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 13px;
+    color: var(--text-primary);
+}
+
+.autocomplete-item:last-child {
+    border-bottom: none;
+}
+
+.autocomplete-item:hover,
+.autocomplete-item.selected {
+    background: var(--dropdown-hover);
+    color: var(--dropdown-hover-text);
+}
+
+.autocomplete-item .completion-type {
+    font-size: 11px;
+    color: var(--text-secondary);
+    float: right;
+    margin-top: 2px;
+}
+
+/* Проверка ошибок */
+.error-underline {
+    border-bottom: 2px solid var(--error-color);
+    position: relative;
+}
+
+.error-tooltip {
+    position: absolute;
+    background: var(--tooltip-bg);
+    color: var(--tooltip-text);
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    max-width: 300px;
+    word-wrap: break-word;
+}
+
+.warning-underline {
+    border-bottom: 2px solid var(--warning-color);
+}
+
+.info-underline {
+    border-bottom: 2px solid var(--info-color);
+}
+
+/* Складки кода */
+.code-fold {
+    color: var(--text-muted);
+    cursor: pointer;
+    user-select: none;
+    padding: 2px 4px;
+    border-radius: 2px;
+}
+
+.code-fold:hover {
+    background: var(--sidebar-hover);
+}
+
+.code-fold.expanded::before {
+    content: "▼";
+    margin-right: 4px;
+}
+
+.code-fold.collapsed::before {
+    content: "▶";
+    margin-right: 4px;
+}
+
+/* Специальные блоки RuPL */
+.rupl-block {
+    border-left: 3px solid var(--accent-color);
+    padding-left: 12px;
+    margin: 4px 0;
+}
+
+.rupl-function-block {
+    border-left-color: var(--code-function);
+}
+
+.rupl-if-block {
+    border-left-color: var(--code-keyword);
+}
+
+.rupl-loop-block {
+    border-left-color: var(--code-operator);
+}
+
+/* Индикаторы состояния */
+.status-indicator {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.status-indicator.syntax-ok {
+    background: var(--success-color);
+}
+
+.status-indicator.syntax-error {
+    background: var(--error-color);
+    animation: pulse 2s infinite;
+}
+
+.status-indicator.syntax-warning {
+    background: var(--warning-color);
+}
+
+/* Миниатюра карты кода */
+.code-minimap {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 60px;
+    background: var(--minimap-bg);
+    border-left: 1px solid var(--border-color);
+    overflow: hidden;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+}
+
+.code-minimap:hover {
+    opacity: 1;
+}
+
+.minimap-viewport {
+    position: absolute;
+    background: var(--minimap-viewport);
+    border: 1px solid var(--accent-color);
+    left: 0;
+    right: 0;
+}
+
+/* Перенос слов */
+.word-wrap {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+/* Виртуальная прокрутка для больших файлов */
+.virtual-scroll {
+    position: relative;
+    height: 100%;
+    overflow: auto;
+}
+
+.virtual-scroll-content {
+    position: relative;
+}
+
+.virtual-scroll-spacer {
+    height: 0;
+}
+
+/* Режим только для чтения */
+.editor-readonly {
+    cursor: not-allowed;
+    background: var(--readonly-bg);
+}
+
+/* Режим вставки */
+.editor-insert-mode {
+    position: relative;
+}
+
+.editor-insert-mode::after {
+    content: "INSERT";
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    background: var(--insert-mode-bg);
+    color: var(--insert-mode-text);
+    padding: 2px 6px;
+    font-size: 10px;
+    border-radius: 2px;
+    font-weight: 600;
+}
+
+/* Индикаторы отступов */
+.indent-guide {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--indent-guide);
+    pointer-events: none;
+}
+
+/* Закладки */
+.bookmark {
+    position: absolute;
+    left: 4px;
+    width: 8px;
+    height: 8px;
+    background: var(--bookmark-color);
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.bookmark.active {
+    background: var(--bookmark-active);
+    transform: scale(1.2);
+}
+
+/* Точки останова */
+.breakpoint {
+    position: absolute;
+    left: 2px;
+    width: 12px;
+    height: 12px;
+    background: var(--breakpoint-color);
+    border-radius: 50%;
+    border: 2px solid var(--breakpoint-border);
+    cursor: pointer;
+    z-index: 10;
+}
+
+.breakpoint.active {
+    background: var(--breakpoint-active);
+    border-color: var(--breakpoint-active-border);
+}
+
+/* Поиск и замена */
+.search-match {
+    background: var(--search-match-bg);
+    color: var(--search-match-text);
+    border-radius: 2px;
+}
+
+.search-match.current {
+    background: var(--search-match-current-bg);
+    border: 1px solid var(--search-match-current-border);
+}
+
+/* Индикаторы изменений */
+.dirty-indicator {
+    width: 8px;
+    height: 8px;
+    background: var(--dirty-color);
+    border-radius: 50%;
+    display: inline-block;
+    margin-left: 4px;
+}
+
+.dirty-indicator.saved {
+    background: transparent;
+}
+
+/* Стили для разных типов файлов */
+.file-type-prsh {
+    /* Стили для файлов .PRSH */
+}
+
+.file-type-prshx {
+    /* Стили для файлов .PRSHX */
+    background-image: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 10px,
+        var(--file-type-bg) 10px,
+        var(--file-type-bg) 12px
+    );
+}

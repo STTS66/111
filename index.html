@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roode - Редактор прошивок нейросетей</title>
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/editor.css">
+</head>
+<body class="theme-dark">
+    <!-- Заголовок приложения -->
+    <header id="app-header">
+        <div class="logo">
+            <h1>Roode</h1>
+            <span class="subtitle">Редактор прошивок нейросетей</span>
+        </div>
+        <div class="toolbar">
+            <button id="btn-new-file" class="toolbar-btn" title="Создать файл (Ctrl+N)">📄</button>
+            <button id="btn-open-folder" class="toolbar-btn" title="Открыть папку (Ctrl+O)">📁</button>
+            <button id="btn-save" class="toolbar-btn" title="Сохранить (Ctrl+S)">💾</button>
+            <div class="separator"></div>
+            <button id="btn-search" class="toolbar-btn" title="Поиск (Ctrl+F)">🔍</button>
+            <button id="btn-replace" class="toolbar-btn" title="Замена (Ctrl+H)">🔄</button>
+            <div class="separator"></div>
+            <button id="btn-theme-toggle" class="toolbar-btn" title="Переключить тему">🌙</button>
+            <button id="btn-terminal" class="toolbar-btn" title="Терминал RuPL">⚡</button>
+            <div class="separator"></div>
+            <button id="btn-flash" class="toolbar-btn special-btn" title="Прошить нейросеть">🔥</button>
+            <button id="btn-validate" class="toolbar-btn" title="Проверить прошивку">✅</button>
+            <button id="btn-simulate" class="toolbar-btn" title="Симуляция запуска">▶️</button>
+            <button id="btn-logs" class="toolbar-btn" title="Логи ошибок">📋</button>
+        </div>
+    </header>
+
+    <!-- Основная область -->
+    <main id="main-container">
+        <!-- Панель файлов -->
+        <aside id="file-panel">
+            <div class="panel-header">
+                <h3>ПРОЕКТ</h3>
+                <button id="btn-refresh" title="Обновить">🔄</button>
+            </div>
+            <div id="file-tree">
+                <div class="file-item" data-type="folder">
+                    <span class="icon">📁</span>
+                    <span class="name">проект_нейросети</span>
+                    <div class="file-children">
+                        <div class="file-item" data-type="file" data-ext="prsh">
+                            <span class="icon">📄</span>
+                            <span class="name">основная_прошивка.prsh</span>
+                        </div>
+                        <div class="file-item" data-type="file" data-ext="prshx">
+                            <span class="icon">⚙️</span>
+                            <span class="name">конфигурация.prshx</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Область редактора -->
+        <section id="editor-section">
+            <div id="tab-container">
+                <div class="tab active" data-file="основная_прошивка.prsh">
+                    <span class="tab-icon">📄</span>
+                    <span class="tab-name">основная_прошивка.prsh</span>
+                    <button class="tab-close">✖</button>
+                </div>
+            </div>
+            <div id="editor-container">
+                <textarea id="code-editor" placeholder="Начните писать код на языке RuPL..."></textarea>
+                <div id="line-numbers"></div>
+            </div>
+        </section>
+
+        <!-- Панель поиска (скрыта по умолчанию) -->
+        <div id="search-panel" class="hidden">
+            <div class="search-controls">
+                <input type="text" id="search-input" placeholder="Поиск...">
+                <button id="search-next">Далее</button>
+                <button id="search-prev">Назад</button>
+                <button id="search-replace">Заменить</button>
+                <button id="search-close">✖</button>
+            </div>
+            <div class="replace-controls" id="replace-controls">
+                <input type="text" id="replace-input" placeholder="Заменить на...">
+            </div>
+        </div>
+
+        <!-- Терминал (скрыт по умолчанию) -->
+        <div id="terminal-panel" class="hidden">
+            <div class="terminal-header">
+                <span>Терминал RuPL</span>
+                <button id="terminal-close">✖</button>
+            </div>
+            <div id="terminal-output"></div>
+            <div class="terminal-input">
+                <span>RuPL></span>
+                <input type="text" id="terminal-command">
+            </div>
+        </div>
+
+        <!-- Панель логов (скрыта по умолчанию) -->
+        <div id="logs-panel" class="hidden">
+            <div class="logs-header">
+                <span>Логи ошибок</span>
+                <button id="logs-clear">Очистить</button>
+                <button id="logs-close">✖</button>
+            </div>
+            <div id="logs-content"></div>
+        </div>
+    </main>
+
+    <!-- Статусная строка -->
+    <footer id="status-bar">
+        <div class="status-left">
+            <span id="file-info">Готов</span>
+        </div>
+        <div class="status-right">
+            <span id="cursor-position">Строка 1, Столбец 1</span>
+            <span id="language-mode">RuPL</span>
+        </div>
+    </footer>
+
+    <!-- Модальные окна -->
+    <div id="modal-overlay" class="hidden"></div>
+    <div id="validation-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Проверка прошивки</h3>
+            <div id="validation-results"></div>
+            <button id="validation-close">Закрыть</button>
+        </div>
+    </div>
+
+    <div id="flash-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Прошивка нейросети</h3>
+            <div id="flash-progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="flash-progress-fill"></div>
+                </div>
+                <span id="flash-status">Готов к прошивке</span>
+            </div>
+            <div class="modal-actions">
+                <button id="flash-start">Начать прошивку</button>
+                <button id="flash-cancel">Отмена</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/editor.js"></script>
+    <script src="js/filetree.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/terminal.js"></script>
+    <script src="js/themes.js"></script>
+    <script src="js/hotkeys.js"></script>
+</body>
+</html>
